@@ -1,0 +1,15 @@
+"use client";
+
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { dailyIncidents, fleetEfficiency, responseTrend } from "@/lib/data";
+
+const tooltipStyle={background:"rgba(27,23,26,.96)",border:"1px solid rgba(255,255,255,.08)",borderRadius:12,fontSize:10,color:"#fff",boxShadow:"0 12px 30px rgba(0,0,0,.3)"};
+
+export function ResponseTrendChart(){return <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={responseTrend} margin={{top:10,right:10,left:-24,bottom:0}}><defs><linearGradient id="responseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff6d29" stopOpacity={.34}/><stop offset="1" stopColor="#ff6d29" stopOpacity={0}/></linearGradient></defs><CartesianGrid vertical={false}/><XAxis dataKey="time" axisLine={false} tickLine={false}/><YAxis axisLine={false} tickLine={false}/><Tooltip contentStyle={tooltipStyle}/><Line type="monotone" dataKey="target" stroke="#4d474b" strokeDasharray="4 4" dot={false}/><Area type="monotone" dataKey="response" stroke="#ff7d42" strokeWidth={2} fill="url(#responseFill)" dot={false} activeDot={{r:4,fill:"#ff6d29",stroke:"#ffbd9e"}}/></AreaChart></ResponsiveContainer></div>}
+
+export function DailyIncidentsChart(){return <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={dailyIncidents} margin={{top:10,right:8,left:-24,bottom:0}} barGap={3}><CartesianGrid vertical={false}/><XAxis dataKey="day" axisLine={false} tickLine={false}/><YAxis axisLine={false} tickLine={false}/><Tooltip contentStyle={tooltipStyle}/><Bar dataKey="incidents" fill="#4b3a36" radius={[5,5,0,0]} maxBarSize={28}/><Bar dataKey="verified" fill="#ff6d29" radius={[5,5,0,0]} maxBarSize={28}/></BarChart></ResponsiveContainer></div>}
+
+const severity=[{name:"Critical",value:18,color:"#ff4d4d"},{name:"Severe",value:34,color:"#ff6d29"},{name:"Moderate",value:39,color:"#ffc857"},{name:"Minor",value:9,color:"#5ab2ff"}];
+export function SeverityChart(){return <div className="donut-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={severity} dataKey="value" innerRadius="66%" outerRadius="88%" paddingAngle={3} stroke="none">{severity.map(s=><Cell key={s.name} fill={s.color}/>)}</Pie><Tooltip contentStyle={tooltipStyle}/></PieChart></ResponsiveContainer><div className="donut-center"><b>100%</b><span>Verified</span></div></div>}
+
+export function FleetChart(){return <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={fleetEfficiency} layout="vertical" margin={{top:6,right:20,left:2,bottom:0}}><CartesianGrid horizontal={false}/><XAxis type="number" domain={[0,100]} axisLine={false} tickLine={false}/><YAxis type="category" dataKey="unit" axisLine={false} tickLine={false} width={48}/><Tooltip contentStyle={tooltipStyle}/><Bar dataKey="score" fill="#ff6d29" radius={[0,6,6,0]} maxBarSize={14}/></BarChart></ResponsiveContainer></div>}
